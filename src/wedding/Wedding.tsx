@@ -514,13 +514,11 @@ export default function Wedding() {
             <div className="couple-who">
               <span className="eyebrow">The groom</span>
               <h2>{W.groom.name}</h2>
-              {W.groom.full !== W.groom.name && <small>{W.groom.full}</small>}
             </div>
             <span className="couple-with">with</span>
             <div className="couple-who">
               <span className="eyebrow">The bride</span>
               <h2>{W.bride.name}</h2>
-              {W.bride.full !== W.bride.name && <small>{W.bride.full}</small>}
             </div>
           </div>
           <figure className="arch" data-r>
@@ -567,17 +565,16 @@ export default function Wedding() {
           <h2 className="h2" data-r>
             Join us
           </h2>
-          {W.celebrations.map((c, i) => (
+          {W.celebrations.map((c) => (
             <article key={c.id} className="ev" data-r>
               <figure className="ev-photo">
                 <img src={photo(c.photo)} alt="" loading="lazy" style={{ objectPosition: c.focus }} data-px="0.05" />
-                <span className="ev-num">{pad(i + 1)}</span>
               </figure>
               <div className="ev-body">
                 <p className="ev-date">{longDate(c)}</p>
                 <h3 className="ev-title">
                   {c.title}
-                  <span lang="bn">{c.bn}</span>
+                  {c.bn && <span lang="bn">{c.bn}</span>}
                 </h3>
                 {c.subtitle && <p className="ev-sub">{c.subtitle}</p>}
                 {c.time && <p className="ev-time">{timeText(c)} onwards</p>}
@@ -610,15 +607,30 @@ export default function Wedding() {
           <h2 className="h2" data-r>
             Our story, in frames
           </h2>
-          <div className="reel" data-r>
+          <div className="gal">
             {W.gallery.map((g, i) => (
-              <button key={g.src} type="button" className="reel-item" onClick={() => setLightbox(i)} aria-label={`Open photo: ${g.caption}`}>
-                <img src={photo(g.src, true)} alt={g.caption} loading="lazy" />
-                <span>{g.caption}</span>
+              <button
+                key={g.src}
+                type="button"
+                className={`gal-item is-${g.shape}`}
+                onClick={() => setLightbox(i)}
+                aria-label={`Open photo: ${g.caption}`}
+                data-r
+                style={
+                  {
+                    "--d": `${(i % 2) * 140}ms`,
+                    "--kd": `${-i * 2.7}s`,
+                    "--kx": `${i % 2 ? 2.2 : -2.2}%`,
+                    "--ky": `${i % 3 === 0 ? -1.6 : 1.4}%`,
+                  } as CSSProperties
+                }
+              >
+                <img src={photo(g.src, true)} alt={g.caption} loading="lazy" style={{ objectPosition: g.focus }} />
+                <span className="gal-cap">{g.caption}</span>
               </button>
             ))}
           </div>
-          <p className="reel-hint">Swipe · tap to view</p>
+          <p className="gal-hint">Tap any photo to view</p>
         </section>
 
         {/* ── rsvp ── */}

@@ -8,8 +8,8 @@ export type Celebration = {
   id: string;
   title: string;
   subtitle?: string;
-  /** Bengali name shown beside the title. */
-  bn: string;
+  /** Bengali name shown under the title (optional). */
+  bn?: string;
   /** YYYY-MM-DD */
   date: string;
   /** 24h "HH:MM", or "" while not decided. */
@@ -54,28 +54,26 @@ export const wedding = {
     {
       id: "reception",
       title: "Reception",
-      subtitle: "Bou Bhaat",
-      bn: "বৌভাত",
       date: "2026-12-16",
       time: "",
       venue: "Banik House",
       address: "Ward No. 12, Mal Bazar",
       mapQuery: "Ward No 12, Malbazar, Jalpaiguri, West Bengal",
       photo: "heart",
-      focus: "48% 35%",
+      focus: "50% 40%",
     },
   ] as Celebration[],
 
-  /** Gallery order + captions. */
+  /** Gallery order, captions and tile shape (tall | wide | square). */
   gallery: [
-    { src: "cheek", caption: "Forever, softly" },
-    { src: "embrace", caption: "Side by side" },
-    { src: "proposal", caption: "The question" },
-    { src: "ring", caption: "A promise in hand" },
-    { src: "glance", caption: "That look" },
-    { src: "heart", caption: "Better together" },
-    { src: "hands", caption: "Hand in hand" },
-    { src: "together", caption: "Just us" },
+    { src: "cheek", caption: "Forever, softly", shape: "tall", focus: "50% 30%" },
+    { src: "embrace", caption: "Side by side", shape: "tall", focus: "50% 30%" },
+    { src: "proposal", caption: "The question", shape: "wide", focus: "50% 55%" },
+    { src: "glance", caption: "That look", shape: "tall", focus: "50% 30%" },
+    { src: "ring", caption: "A promise in hand", shape: "tall", focus: "52% 50%" },
+    { src: "heart", caption: "Better together", shape: "wide", focus: "50% 30%" },
+    { src: "hands", caption: "Hand in hand", shape: "square", focus: "54% 50%" },
+    { src: "together", caption: "Just us", shape: "square", focus: "50% 50%" },
   ],
 
   rsvp: {

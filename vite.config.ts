@@ -6,6 +6,12 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
+      // Two pages: the portfolio, and the wedding card at /wedding/ (its own HTML so
+      // WhatsApp/social previews show the couple's photo instead of the portfolio).
+      input: {
+        main: "index.html",
+        wedding: "wedding/index.html",
+      },
       output: {
         manualChunks: {
           vendor: ["react", "react-dom", "react-router-dom"],

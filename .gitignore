@@ -27,3 +27,6 @@ dist-ssr
 backup/
 .env
 *.tsbuildinfo
+
+# Original wedding photos (optimized copies live in public/wedding/photos)
+sanjay-moushami-weeding-images/

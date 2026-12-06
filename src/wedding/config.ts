@@ -26,13 +26,13 @@ export type Celebration = {
 
 export const wedding = {
   groom: { name: "Sanjay", full: "Sanjay Banik" },
-  bride: { name: "Moushami", full: "Moushami" },
+  bride: { name: "Mousami", full: "Mousami" },
   hosts: "The Banik Family",
 
   greeting: "শুভ বিবাহ",
   greetingEn: "Shubho Bibaho",
   blessing: "॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥",
-  hashtag: "#SanjayWedsMoushami",
+  hashtag: "#SanjayWedsMousami",
 
   invitation:
     "With the blessings of our elders, the Banik family joyfully invites you and your family to grace the wedding of",

@@ -1,7 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from "react";
-import { FiCalendar, FiCheck, FiChevronLeft, FiChevronRight, FiMapPin, FiMinus, FiNavigation, FiPhone, FiPlus, FiShare2, FiVolume2, FiVolumeX, FiX } from "react-icons/fi";
-import { FaWhatsapp } from "react-icons/fa";
-import { submitNetlifyForm } from "../utils/netlifyForm";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { FiCalendar, FiCheck, FiChevronLeft, FiChevronRight, FiMapPin, FiNavigation, FiShare2, FiVolume2, FiVolumeX, FiX } from "react-icons/fi";
 import { DrawnRing, Lotus, LotusMark } from "./art";
 import { wedding as W, type Celebration } from "./config";
 import { GoldDust } from "./dust";
@@ -230,117 +228,6 @@ function Lightbox({ start, onClose }: { start: number; onClose: () => void }) {
         <FiChevronRight />
       </button>
     </div>
-  );
-}
-
-/* ───────────────────────── RSVP ───────────────────────── */
-
-function Rsvp({ guest }: { guest: string | null }) {
-  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
-  const [attending, setAttending] = useState<"yes" | "no">("yes");
-  const [events, setEvents] = useState<string[]>(W.celebrations.map((c) => c.id));
-  const [guests, setGuests] = useState(2);
-
-  const toggle = (id: string) => setEvents((e) => (e.includes(id) ? e.filter((x) => x !== id) : [...e, id]));
-
-  const submit = async (ev: FormEvent<HTMLFormElement>) => {
-    ev.preventDefault();
-    const fd = new FormData(ev.currentTarget);
-    const data: Record<string, string> = {
-      name: String(fd.get("name") ?? ""),
-      phone: String(fd.get("phone") ?? ""),
-      message: String(fd.get("message") ?? ""),
-      "bot-field": String(fd.get("bot-field") ?? ""),
-      attending,
-      events: attending === "yes" ? W.celebrations.filter((c) => events.includes(c.id)).map((c) => c.subtitle ?? c.title).join(", ") : "",
-      guests: attending === "yes" ? String(guests) : "0",
-    };
-    setStatus("sending");
-    try {
-      await submitNetlifyForm("wedding-rsvp", data);
-      setStatus("done");
-    } catch {
-      setStatus("error");
-    }
-  };
-
-  if (status === "done") {
-    return (
-      <div className="rsvp-done" data-r>
-        <span className="rsvp-tick">
-          <FiCheck />
-        </span>
-        <h3>{attending === "yes" ? "We'll see you there" : "You'll be missed"}</h3>
-        <p>{attending === "yes" ? "Thank you — your reply has reached the family." : "Thank you for letting us know. Your blessings mean the world."}</p>
-      </div>
-    );
-  }
-
-  return (
-    <form className="rsvp-form" onSubmit={submit} name="wedding-rsvp" data-r>
-      <input type="hidden" name="form-name" value="wedding-rsvp" />
-      <p hidden>
-        <label>
-          Leave empty <input name="bot-field" />
-        </label>
-      </p>
-      <label className="fld">
-        <span>Your name</span>
-        <input name="name" required defaultValue={guest ?? ""} placeholder="Full name" autoComplete="name" />
-      </label>
-      <label className="fld">
-        <span>Phone</span>
-        <input name="phone" type="tel" inputMode="tel" placeholder="+91" autoComplete="tel" />
-      </label>
-      <div className="seg" role="radiogroup" aria-label="Will you attend?">
-        {(
-          [
-            ["yes", "Joyfully accept"],
-            ["no", "Regretfully decline"],
-          ] as const
-        ).map(([v, l]) => (
-          <button key={v} type="button" role="radio" aria-checked={attending === v} className={attending === v ? "on" : ""} onClick={() => setAttending(v)}>
-            {l}
-          </button>
-        ))}
-      </div>
-      {attending === "yes" && (
-        <div className="rsvp-more">
-          <div className="fld">
-            <span>Attending</span>
-            <div className="chips">
-              {W.celebrations.map((c) => (
-                <button key={c.id} type="button" aria-pressed={events.includes(c.id)} className={events.includes(c.id) ? "on" : ""} onClick={() => toggle(c.id)}>
-                  {events.includes(c.id) && <FiCheck />}
-                  {c.subtitle ?? c.title.replace(/^The /, "")}
-                  <small>{Number(c.date.slice(8))} Dec</small>
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="fld fld-row">
-            <span>Guests</span>
-            <div className="stepper">
-              <button type="button" onClick={() => setGuests((g) => Math.max(1, g - 1))} aria-label="Fewer guests">
-                <FiMinus />
-              </button>
-              <output aria-live="polite">{guests}</output>
-              <button type="button" onClick={() => setGuests((g) => Math.min(20, g + 1))} aria-label="More guests">
-                <FiPlus />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-      <label className="fld">
-        <span>A note for the couple</span>
-        <textarea name="message" rows={2} placeholder="Your wishes and blessings…" />
-      </label>
-      <button className="btn-gold" disabled={status === "sending"}>
-        {status === "sending" ? "Sending…" : "Send reply"}
-      </button>
-      {status === "error" && <p className="rsvp-err">Couldn't send just now — please try again.</p>}
-    </form>
   );
 }
 
@@ -631,41 +518,6 @@ export default function Wedding() {
             ))}
           </div>
           <p className="gal-hint">Tap any photo to view</p>
-        </section>
-
-        {/* ── rsvp ── */}
-        <section className="rsvp" id="rsvp">
-          <Lotus className="orn" />
-          <p className="eyebrow" data-r>
-            RSVP
-          </p>
-          <h2 className="h2" data-r>
-            Will you join us?
-          </h2>
-          {W.rsvp.deadline && (
-            <p className="rsvp-by" data-r>
-              Kindly reply by {W.rsvp.deadline}
-            </p>
-          )}
-          <Rsvp guest={guest} />
-          {W.rsvp.contacts.length > 0 && (
-            <div className="contacts" data-r>
-              {W.rsvp.contacts.map((c) => (
-                <div key={c.phone} className="contact">
-                  <div>
-                    <b>{c.name}</b>
-                    <small>{c.relation}</small>
-                  </div>
-                  <a href={`tel:${c.phone}`} aria-label={`Call ${c.name}`}>
-                    <FiPhone />
-                  </a>
-                  <a href={`https://wa.me/${c.phone.replace(/\D/g, "")}`} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${c.name}`}>
-                    <FaWhatsapp />
-                  </a>
-                </div>
-              ))}
-            </div>
-          )}
         </section>
 
         {/* ── closing ── */}

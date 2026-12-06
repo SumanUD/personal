@@ -76,13 +76,6 @@ export const wedding = {
     { src: "together", caption: "Just us", shape: "square", focus: "50% 50%" },
   ],
 
-  rsvp: {
-    /** e.g. "10 December". "" hides the line. */
-    deadline: "",
-    /** People guests can call / WhatsApp. Phone with country code, e.g. "+919800000000". */
-    contacts: [] as { name: string; relation: string; phone: string }[],
-  },
-
   /** Optional background music, e.g. "/wedding/music.mp3". "" hides the music button. */
   music: "",
   madeBy: "Made with love by Suman, brother of the groom",
